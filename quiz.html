@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Love Quiz 💖</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1dc,#ffe6f0);
+font-family:sans-serif;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+width:380px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+position:relative;
+}
+
+h2{
+color:#ff3366;
+min-height:60px;
+}
+
+img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:12px;
+margin:10px 0;
+}
+
+button{
+display:block;
+width:100%;
+margin:8px 0;
+padding:10px;
+border:none;
+border-radius:20px;
+background:#ff3366;
+color:white;
+cursor:pointer;
+font-size:14px;
+}
+
+button:hover{
+background:#ff1744;
+}
+
+.back{
+background:#555;
+}
+
+#resultText{
+font-weight:bold;
+margin-top:10px;
+color:#ff3366;
+}
+
+#score{
+font-size:18px;
+margin-bottom:10px;
+color:#ff1744;
+}
+
+/* final hearts layout */
+
+.finalHearts{
+margin-top:15px;
+font-size:28px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+max-width:220px;
+margin-left:auto;
+margin-right:auto;
+}
+
+/* badge */
+
+.badge{
+margin-top:10px;
+font-size:20px;
+color:#ff1744;
+font-weight:bold;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+font-size:20px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+<iframe src="music.html"
+style="display:none;"
+id="musicFrame">
+</iframe>
+
+<div class="card">
+
+<div id="score">❤️ Score: 0</div>
+
+<h2 id="question"></h2>
+
+<img id="gif" src="https://media1.tenor.com/m/_Fr84zgsQDkAAAAC/thinking-of-you-peach-cat.gif">
+
+<div id="answers"></div>
+
+<div id="resultText"></div>
+
+<button class="back" onclick="goBack()">Back to Gifts 🎁</button>
+
+</div>
+
+<script>
+
+const loverName="Shalini";
+
+const quiz=[
+
+{
+question:"When did we talk for the first time? 💬",
+answers:[
+{text:"Feb 5 ❤️",correct:true},
+{text:"Feb 10",correct:false},
+{text:"Jan 5",correct:false}
+]
+},
+
+{
+question:"When did we have our first kiss? 💋",
+answers:[
+{text:"Aug 10 💖",correct:true},
+{text:"Aug 15",correct:false},
+{text:"Jul 10",correct:false}
+]
+},
+
+{
+question:"When was our first bus trip together? 🚌",
+answers:[
+{text:"Jan 19 🥰",correct:true},
+{text:"Jan 10",correct:false},
+{text:"Feb 19",correct:false}
+]
+},
+
+{
+question:"First time you gave me which chocolate? 🍫",
+answers:[
+{text:"1 rupee chocolate 💕",correct:true},
+{text:"Dairy Milk",correct:false},
+{text:"KitKat",correct:false}
+]
+},
+
+{
+question:"First thing you told me? 🥺",
+answers:[
+{text:"Una nambitha iruken ❤️",correct:true},
+{text:"i love you",correct:false},
+{text:"saptya",correct:false}
+]
+}
+
+];
+
+let current=0;
+let score=0;
+
+const correctGif="https://media1.tenor.com/m/FYrmLKoB1UIAAAAC/peach-and-goma-peach-loves-goma.gif";
+const wrongGif="https://media.tenor.com/gvrNb7dNKFQAAAAi/peach-goma-peach-and-goma.gif";
+const normalGif="https://media1.tenor.com/m/_Fr84zgsQDkAAAAC/thinking-of-you-peach-cat.gif";
+
+function updateScore(){
+document.getElementById("score").innerHTML=
+"❤️ Score: "+"❤️".repeat(score);
+}
+
+function loadQuestion(){
+
+document.getElementById("resultText").innerText="";
+
+const q=quiz[current];
+
+document.getElementById("question").innerText=q.question;
+document.getElementById("gif").src=normalGif;
+
+const answersDiv=document.getElementById("answers");
+answersDiv.innerHTML="";
+
+q.answers.forEach(answer=>{
+
+const btn=document.createElement("button");
+
+btn.innerText=answer.text;
+
+btn.onclick=()=>selectAnswer(answer.correct);
+
+answersDiv.appendChild(btn);
+
+});
+
+}
+
+function selectAnswer(correct){
+
+if(correct){
+
+score++;
+updateScore();
+
+document.getElementById("gif").src=correctGif;
+document.getElementById("resultText").innerText=
+"Yes! Right answer ❤️";
+
+}else{
+
+document.getElementById("gif").src=wrongGif;
+document.getElementById("resultText").innerText=
+"No! Wrong answer 😢";
+
+}
+
+setTimeout(()=>{
+
+current++;
+
+if(current<quiz.length){
+loadQuestion();
+}else{
+showFinal();
+}
+
+},1200);
+
+}
+
+function confetti(){
+
+for(let i=0;i<40;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+c.innerHTML="💖";
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),3000);
+
+}
+
+}
+
+function showFinal(){
+
+confetti();
+
+document.querySelector(".card").innerHTML=`
+
+<h2>${loverName}, you completed our love quiz 💖</h2>
+
+<img src="https://media1.tenor.com/m/hPv9wRNqA3EAAAAd/robert-cat.gif">
+
+<p>You remembered ${score} out of ${quiz.length} memories ❤️</p>
+
+<p>You are my perfect love, ${loverName} 💕</p>
+
+<div id="finalHearts" class="finalHearts"></div>
+
+${score===quiz.length ? `<div class="badge">👑 Perfect Lover Shalini 👑</div>` : ""}
+
+<button onclick="goBack()">Back to Gifts 🎁</button>
+
+`;
+
+animateHearts();
+
+}
+
+function animateHearts(){
+
+const container=document.getElementById("finalHearts");
+
+let i=0;
+
+function addHeart(){
+
+if(i<score){
+
+const heart=document.createElement("span");
+heart.innerHTML="❤️";
+
+container.appendChild(heart);
+
+i++;
+
+setTimeout(addHeart,200);
+
+}
+
+}
+
+addHeart();
+
+}
+
+function goBack(){
+window.location.href="gifts.html";
+}
+
+updateScore();
+loadQuestion();
+
+</script>
+
+
+</body>
+</html>

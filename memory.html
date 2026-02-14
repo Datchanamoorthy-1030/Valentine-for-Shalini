@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Love Story 💖</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffc1cc,#ffe4ea);
+overflow-x:hidden;
+}
+
+/* header */
+
+.header{
+text-align:center;
+padding:40px 20px;
+color:#ff3366;
+}
+
+/* timeline */
+
+.timeline{
+position:relative;
+max-width:800px;
+margin:auto;
+}
+
+.timeline::after{
+content:'';
+position:absolute;
+width:4px;
+background:#ff4d6d;
+top:0;
+bottom:0;
+left:50%;
+margin-left:-2px;
+}
+
+/* milestone */
+
+.milestone{
+position:relative;
+width:50%;
+padding:20px 40px;
+box-sizing:border-box;
+}
+
+.left{
+left:0;
+text-align:right;
+}
+
+.right{
+left:50%;
+}
+
+/* heart marker */
+
+.milestone::after{
+content:'💖';
+position:absolute;
+top:20px;
+right:-14px;
+font-size:20px;
+}
+
+.right::after{
+left:-14px;
+}
+
+/* photocard */
+
+.photocard{
+background:white;
+padding:12px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+display:inline-block;
+width:220px;
+transition:0.3s;
+}
+
+.left .photocard{
+transform:rotate(-4deg);
+}
+
+.right .photocard{
+transform:rotate(4deg);
+}
+
+.photocard:hover{
+transform:scale(1.08) rotate(0deg);
+}
+
+.photocard img{
+width:100%;
+border-radius:6px;
+}
+
+.caption{
+padding:8px 5px 2px;
+text-align:center;
+color:#444;
+font-size:14px;
+}
+
+/* coming soon special */
+
+.coming{
+background:#fff0f5;
+border:2px dashed #ff4d6d;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:18px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* button */
+
+.back{
+display:block;
+margin:40px auto;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff3366;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+/* ending gif */
+
+.endgif{
+width:100%;
+border-radius:8px;
+margin:10px 0;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+animation:fadeIn 2s ease;
+}
+
+/* glowing coming card */
+
+.coming{
+background:linear-gradient(135deg,#fff0f5,#ffe4ea);
+border:2px dashed #ff4d6d;
+text-align:center;
+padding:15px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+box-shadow:0 0 10px rgba(255,77,109,0.3);
+}
+to{
+box-shadow:0 0 25px rgba(255,77,109,0.7);
+}
+}
+
+/* ring animation */
+
+.ring{
+font-size:40px;
+animation:sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+
+</style>
+
+</head>
+
+<body>
+<iframe src="music.html"
+style="display:none;"
+id="musicFrame">
+</iframe>
+
+<div class="header">
+<h1>Our Beautiful Journey 💕</h1>
+<p>This is only the beginning of forever</p>
+</div>
+
+<div class="timeline">
+
+<!-- your 7 real photocards -->
+
+<div class="milestone left">
+<div class="photocard">
+<img src="assets/img1.jpg">
+<div class="caption">First selfie 🌸</div>
+</div>
+</div>
+
+<div class="milestone right">
+<div class="photocard">
+<img src="assets/img2.jpg">
+<div class="caption">First Smile 😊</div>
+</div>
+</div>
+
+<div class="milestone left">
+<div class="photocard">
+<img src="assets/img3.jpg">
+<div class="caption">First celebration 📸</div>
+</div>
+</div>
+
+<div class="milestone right">
+<div class="photocard">
+<img src="assets/img4.jpg">
+<div class="caption">First Bus ride 💖</div>
+</div>
+</div>
+
+<div class="milestone left">
+<div class="photocard">
+<img src="assets/img5.jpeg">
+<div class="caption">Our Favorite Moment 💕</div>
+</div>
+</div>
+
+<div class="milestone right">
+<div class="photocard">
+<img src="assets/img6.jpg">
+<div class="caption">Cute Memory 🥰</div>
+</div>
+</div>
+
+<div class="milestone left">
+<div class="photocard">
+<img src="assets/img7.jpg">
+<div class="caption">Forever Together 💞</div>
+</div>
+</div>
+
+<!-- Coming Soon Card -->
+
+<!-- Emotional Coming Soon Card with GIF -->
+
+<div class="milestone right">
+<div class="photocard coming">
+
+<div class="ring">💍</div>
+
+<img class="endgif"
+src="https://media1.tenor.com/m/WpugGhH9fVgAAAAC/peach-loves-goma-peach-and-goma.gif">
+
+<div class="caption fadeText">
+
+Our story isn't over... 💖<br><br>
+
+The best moments are yet to come ✨<br>
+More laughter, more memories,<br>
+more love... forever ❤️<br><br>
+
+<span class="loading">
+More memories loading<span class="dots"></span>
+</span>
+
+</div>
+
+</div>
+</div>
+
+
+</div>
+
+<button class="back" onclick="goBack()">Back to Gifts 🎁</button>
+
+<script>
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,500);
+
+function goBack(){
+window.location.href="gifts.html";
+}
+
+</script>
+
+
+</body>
+</html>

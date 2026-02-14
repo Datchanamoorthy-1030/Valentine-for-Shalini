@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Gifts 🎁</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1dc,#ffc0cb);
+font-family:sans-serif;
+}
+
+.container{
+text-align:center;
+}
+
+h1{
+color:#ff3b6f;
+margin-bottom:20px;
+}
+
+.cards{
+display:flex;
+gap:20px;
+}
+
+.card{
+background:white;
+width:180px;
+padding:15px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.08);
+}
+
+.card img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.card h2{
+margin:10px 0 5px;
+color:#ff3b6f;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff3b6f;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff1744;
+}
+</style>
+</head>
+
+<body>
+<iframe src="music.html"
+style="display:none;"
+id="musicFrame">
+</iframe>
+
+<div class="container">
+
+<h1>Your Valentine Gifts ❤️</h1>
+
+<div class="cards">
+
+<!-- Quiz Card -->
+<div class="card">
+
+<img src="https://media1.tenor.com/m/KUGbLzdDd9YAAAAC/bubu-dudu.gif">
+
+<h2>Quiz</h2>
+
+<button onclick="openPage('quiz.html')">
+Open 💕
+</button>
+
+</div>
+
+
+<!-- Letter Card -->
+<div class="card">
+
+<img src="https://media.tenor.com/pdv5YIMB-hkAAAAi/cute.gif">
+
+<h2>Letter</h2>
+
+<button onclick="openPage('letter.html')">
+Open 💌
+</button>
+
+</div>
+
+
+<!-- Memory Card -->
+<div class="card">
+
+<img src="https://media.tenor.com/BvlQdl0TAeIAAAAi/cute.gif">
+
+<h2>Memories</h2>
+
+<button onclick="openPage('memory.html')">
+Open 📸
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openPage(page){
+window.location.href=page;
+}
+
+</script>
+
+
+</body>
+</html>
